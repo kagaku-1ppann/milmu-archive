@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ミルムの作製を目指す</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #1e4d6b;
+      --primary-light: #e8f1f5;
+      --bg: #f7f9fa;
+      --card-bg: #ffffff;
+      --text: #2c3e50;
+      --muted: #5f6c7b;
+      --border: #dce4ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #2c6e91);
+      color: #fff;
+      padding: 2rem 1.2rem;
+      text-align: center;
+    }
+
+    header .affiliation {
+      display: inline-block;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    header h1 { font-size: 1.75rem; margin-bottom: 0.45rem; }
+    header p { font-size: 0.95rem; opacity: 0.95; }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.6rem 0.8rem;
+      overflow-x: auto;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 0.45rem;
+      list-style: none;
+      max-width: 1080px;
+      margin: 0 auto;
+      white-space: nowrap;
+    }
+
+    nav button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    nav button:hover { background: var(--primary-light); }
+    nav button.active { background: var(--primary); color: #fff; }
+
+    main { max-width: 1080px; margin: 1.6rem auto; padding: 0 1rem; }
+
+    section {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    section.active { display: block; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 1rem; }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .jump-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.22rem 0.68rem;
+      text-decoration: none;
+    }
+
+    .jump-chip:hover { background: #d5e6ef; }
+
+    .item-details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfdfe;
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+
+    .item-details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #f4f8fa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .item-details > summary::-webkit-details-marker { display: none; }
+
+    .item-meta { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+
+    .item-body { padding: 1rem; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #eef3f7;
+      position: relative;
+      cursor: zoom-in;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(30, 77, 107, 0.82);
+      color: #fff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .carousel-btn.prev { left: 6px; }
+    .carousel-btn.next { right: 6px; }
+
+    .slide-counter {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .caption { padding: 0.65rem 0.8rem; font-size: 0.85rem; }
+    .caption strong { color: var(--primary); display: block; }
+    .caption span { color: var(--muted); font-size: 0.78rem; }
+
+    /* FT-IR グラフ */
+    .chart-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfdfe;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .ftir-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .control-label { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
+
+    .ftir-pill-btn {
+      appearance: none;
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid #9bb7cc;
+      border-radius: 10px;
+      padding: 0.5rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ftir-pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .slot-grid label { font-size: 0.84rem; font-weight: 700; color: var(--primary); }
+    .slot-grid select {
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+
+    /* ライトボックス */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-content img,
+    .lightbox-content video {
+      max-width: 88vw;
+      max-height: 80vh;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .lightbox-caption { color: #e2e8f0; font-size: 0.9rem; margin-top: 0.6rem; text-align: center; }
+    .lightbox-caption .lb-frame { color: #7dd3fc; font-weight: 700; font-size: 1rem; }
+    .lightbox-caption .lb-frame .lb-count { color: #e2e8f0; font-weight: 400; font-size: 0.85rem; margin-left: 0.35rem; }
+    .lightbox-caption .lb-desc { color: #cbd5e1; font-size: 0.78rem; margin-top: 0.2rem; }
+
+    .lightbox-download {
+      margin-top: 0.55rem;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 0.35rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-download:hover { background: rgba(255, 255, 255, 0.3); }
+
+    .lightbox-close,
+    .lb-nav {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .lightbox-close { top: 14px; right: 18px; }
+    .lb-nav.prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-nav.next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .media-grid { grid-template-columns: 1fr; }
+      nav ul { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="affiliation">伊那北高校 化学１班</div>
+    <h1>ミルムの作製を目指す</h1>
+    <p>私たちが行ってきた実験記録です（全379点／動画6点）。</p>
+  </header>
+
+  <nav aria-label="セクション切り替え">
+    <ul>
+      <li><button type="button" class="nav-tab active" data-target="sec1">1. フィルム作製</button></li>
+      <li><button type="button" class="nav-tab" data-target="sec2">2. チーズフィルム</button></li>
+      <li><button type="button" class="nav-tab" data-target="sec3">3. アセチル化</button></li>
+      <li><button type="button" class="nav-tab" data-target="sec4">4. アセチル化分析</button></li>
+      <li><button type="button" class="nav-tab" data-target="sec5">5. 耐水性</button></li>
+      <li><button type="button" class="nav-tab" data-target="sec6">6. 生分解性</button></li>
+      <li><button type="button" class="nav-tab" data-target="sec7">7. その他</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="sec1" class="active">
+      <span class="section-tag">SECTION 01</span>
+      <h2>1. フィルム作製</h2>
+      <p class="section-desc">等電点沈殿によるカゼイン分離・フィルム作製および糖除去確認の記録です。</p>
+      <div class="jump-bar" data-jump="sec1"></div>
+      <div class="dynamic-items" data-sec="sec1"></div>
+    </section>
+
+    <section id="sec2">
+      <span class="section-tag">SECTION 02</span>
+      <h2>2. チーズフィルム</h2>
+      <p class="section-desc">チーズ作製・観察および関連検証の記録です。</p>
+      <div class="jump-bar" data-jump="sec2"></div>
+      <div class="dynamic-items" data-sec="sec2"></div>
+    </section>
+
+    <section id="sec3">
+      <span class="section-tag">SECTION 03</span>
+      <h2>3. アセチル化</h2>
+      <p class="section-desc">無水酢酸・触媒条件および浸漬時間ごとの記録です。</p>
+      <div class="jump-bar" data-jump="sec3"></div>
+      <div class="dynamic-items" data-sec="sec3"></div>
+    </section>
+
+    <section id="sec4">
+      <span class="section-tag">SECTION 04</span>
+      <h2>4. アセチル化分析（FT-IR）</h2>
+      <p class="section-desc">4つの枠から条件を選んでFT-IRスペクトルを比較できます。</p>
+
+      <div class="chart-panel">
+        <div class="ftir-toolbar">
+          <span class="control-label">波数範囲</span>
+          <button type="button" class="ftir-pill-btn active" id="btnRangeFull" onclick="setWaveRange('full')">800〜2000 cm⁻¹</button>
+          <button type="button" class="ftir-pill-btn" id="btnRangeZoom" onclick="setWaveRange('zoom')">1400〜1800 cm⁻¹</button>
+          <button type="button" class="ftir-pill-btn" id="btnPeak1750" onclick="togglePeak1750()">1750 cm⁻¹ 赤線・目盛り</button>
+        </div>
+
+        <div class="slot-grid">
+          <label>グラフ 1<select id="ftirSlot0" onchange="renderFtirChart()"></select></label>
+          <label>グラフ 2<select id="ftirSlot1" onchange="renderFtirChart()"></select></label>
+          <label>グラフ 3<select id="ftirSlot2" onchange="renderFtirChart()"></select></label>
+          <label>グラフ 4<select id="ftirSlot3" onchange="renderFtirChart()"></select></label>
+        </div>
+
+        <div class="chart-canvas-wrap">
+          <canvas id="excelLikeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="dynamic-items" data-sec="sec4"></div>
+    </section>
+
+    <section id="sec5">
+      <span class="section-tag">SECTION 05</span>
+      <h2>5. 耐水性</h2>
+      <p class="section-desc">水中浸漬における膨潤・軟化・形状保持の記録です。</p>
+      <div class="jump-bar" data-jump="sec5"></div>
+      <div class="dynamic-items" data-sec="sec5"></div>
+    </section>
+
+    <section id="sec6">
+      <span class="section-tag">SECTION 06</span>
+      <h2>6. 生分解性</h2>
+      <p class="section-desc">土壌中での経過日数に応じた変化の記録です。</p>
+      <div class="jump-bar" data-jump="sec6"></div>
+      <div class="dynamic-items" data-sec="sec6"></div>
+    </section>
+
+    <section id="sec7">
+      <span class="section-tag">SECTION 07</span>
+      <h2>7. その他</h2>
+      <p class="section-desc">予備実験・細かい検証・補足記録です。</p>
+      <div class="jump-bar" data-jump="sec7"></div>
+      <div class="dynamic-items" data-sec="sec7"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>研究補足資料アーカイブ（伊那北高校 化学１班）</p>
+    <p style="margin-top: 0.45rem;">
+      質問・不具合報告は
+      <a href="mailto:inakita.2026.milumu@gmail.com?subject=%E3%80%90%E3%83%9F%E3%83%AB%E3%83%A0%E7%A0%94%E7%A9%B6%E3%82%B5%E3%82%A4%E3%83%88%E3%80%91%E8%B3%AA%E5%95%8F%E3%83%BB%E4%B8%8D%E5%85%B7%E5%90%88%E5%A0%B1%E5%91%8A"
+         style="color: var(--primary); font-weight: 700; text-decoration: underline;">
+        こちらのメール（Gmail等）
+      </a>
+      までご連絡ください。
+    </p>
+    <details style="margin: 1rem auto 0; max-width: 720px; text-align: left; font-size: 0.8rem; color: var(--muted); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.9rem;">
+      <summary style="cursor: pointer; font-weight: 700; color: var(--primary); text-align: center;">
+        利用範囲・著作権・プライバシー・免責事項
+      </summary>
+      <div style="margin-top: 0.6rem; line-height: 1.7;">
+        <p><strong>・利用範囲と第三者共有について</strong><br>
+        本サイトは、関係者および今後の探究・研究に取り組む本校生徒の学習・研究参考を目的とした限定共有資料です。研究・考察の参考として活用していただいて構いません。一方で、URLのSNS投稿や不特定多数への再共有はご遠慮ください。万が一第三者に渡った場合でも、無断転載・商用利用・改変しての公開は禁止します。</p>
+        <p style="margin-top: 0.45rem;"><strong>・著作権・引用</strong><br>
+        文章・写真・動画・FT-IRデータ等の著作権は制作者（伊那北高校 化学１班）に帰属します。校内資料やレポートで参照する場合は出典を明記してください。</p>
+        <p style="margin-top: 0.45rem;"><strong>・プライバシー</strong><br>
+        メールでお送りいただいたアドレスや内容は、質問・不具合対応のみに使用し、第三者へ提供しません。</p>
+        <p style="margin-top: 0.45rem;"><strong>・免責事項</strong><br>
+        内容の正確性には努めておりますが、利用による損害等について責任を負いかねます。予告なく修正・非公開化を行う場合があります。</p>
+      </div>
+    </details>
+    <p style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--muted);">
+      2026年度制作 ／ 最終更新：2026年12月20日
+    </p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="閉じる">×</button>
+    <button type="button" class="lb-nav prev" onclick="stepLightbox(-1, event)" aria-label="前へ">◀</button>
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <div class="lightbox-content" id="lightboxContent"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <button type="button" class="lightbox-download" id="lightboxDownload" onclick="downloadLightboxMedia(event)">保存</button>
+    </div>
+    <button type="button" class="lb-nav next" onclick="stepLightbox(1, event)" aria-label="次へ">▶</button>
+  </div>
+
+  <script>
+    /* --- 集計データ定義（合計379点・動画6点） --- */
+    function makeSlot(code, count, isVideo = false, desc = "") {
+      const ext = isVideo ? "mp4" : "jpg";
+      const items = [];
+      for (let i = 1; i <= count; i++) {
+        items.push({
+          type: isVideo ? "video" : "image",
+          src: `${isVideo ? "videos" : "images"}/${code}_${i}.${ext}`,
+          title: `${code} (${i}/${count})`
+        });
+      }
+      return { items, desc };
+    }
+
+    const MEDIA_CONFIG = {
+      sec1: [
+        { id: "1-1-1", title: "1-1-1", subtitle: "", defaultOpen: true, slots: [makeSlot("1-1-1", 1)] },
+        {
+          id: "1-1-2", title: "1-1-2", subtitle: "", defaultOpen: false,
+          slots: [
+            makeSlot("1-1-2_a", 2), makeSlot("1-1-2_b", 2),
+            makeSlot("1-1-2_v1", 1, true), makeSlot("1-1-2_d", 1), makeSlot("1-1-2_v2", 1, true)
+          ]
+        },
+        { id: "1-2", title: "1-2", subtitle: "", defaultOpen: false, slots: [makeSlot("1-2_a", 5), makeSlot("1-2_b", 2), makeSlot("1-2_c", 1), makeSlot("1-2_d", 6)] },
+        { id: "1-3", title: "1-3", subtitle: "", defaultOpen: false, slots: [makeSlot("1-3", 1)] }
+      ],
+      sec2: [
+        { id: "2-1", title: "2-1", subtitle: "", defaultOpen: true, slots: [makeSlot("2-1_a", 4), makeSlot("2-1_b", 5), makeSlot("2-1_c", 4)] },
+        { id: "2-2-1", title: "2-2-1", subtitle: "", defaultOpen: false, slots: [makeSlot("2-2-1_a", 8), makeSlot("2-2-1_b", 2), makeSlot("2-2-1_c", 2)] },
+        { id: "2-2-2", title: "2-2-2", subtitle: "", defaultOpen: false, slots: [makeSlot("2-2-2", 7)] },
+        { id: "2-3-1", title: "2-3-1", subtitle: "", defaultOpen: false, slots: [makeSlot("2-3-1_a", 3), makeSlot("2-3-1_b", 1), makeSlot("2-3-1_c", 4)] },
+        { id: "2-3-2", title: "2-3-2", subtitle: "", defaultOpen: false, slots: [makeSlot("2-3-2_a", 2), makeSlot("2-3-2_b", 1), makeSlot("2-3-2_c", 6)] },
+        { id: "2-4", title: "2-4", subtitle: "", defaultOpen: false, slots: [makeSlot("2-4_a", 2), makeSlot("2-4_b", 7)] },
+        { id: "2-5", title: "2-5", subtitle: "", defaultOpen: false, slots: [makeSlot("2-5_a", 15), makeSlot("2-5_b", 3), makeSlot("2-5_c", 1)] },
+        { id: "2-6", title: "2-6", subtitle: "", defaultOpen: false, slots: [makeSlot("2-6_a", 13), makeSlot("2-6_b", 4), makeSlot("2-6_c", 6)] },
+        { id: "2-7", title: "2-7", subtitle: "", defaultOpen: false, slots: [makeSlot("2-7_a", 5), makeSlot("2-7_b", 4), makeSlot("2-7_c", 11), makeSlot("2-7_d", 10)] }
+      ],
+      sec3: [
+        { id: "3", title: "3（条件比較）", subtitle: "", defaultOpen: true, slots: [makeSlot("3_a", 8), makeSlot("3_b", 10), makeSlot("3_c", 10), makeSlot("3_d", 10)] }
+      ],
+      sec4: [
+        { id: "4-note", title: "4. 補足記録（1枠・クリックで開く）", subtitle: "", defaultOpen: false, slots: [makeSlot("4_1", 1)] }
+      ],
+      sec5: [
+        {
+          id: "5-1", title: "5-1", subtitle: "", defaultOpen: true,
+          slots: [
+            makeSlot("5-1_a", 5), makeSlot("5-1_b", 8), makeSlot("5-1_c", 8), makeSlot("5-1_d", 17),
+            makeSlot("5-1_v1", 1, true), makeSlot("5-1_v2", 1, true), makeSlot("5-1_v3", 1, true), makeSlot("5-1_v4", 1, true)
+          ]
+        },
+        { id: "5-2", title: "5-2", subtitle: "", defaultOpen: false, slots: [makeSlot("5-2", 5)] }
+      ],
+      sec6: [
+        { id: "6-1", title: "6-1", subtitle: "", defaultOpen: true, slots: [makeSlot("6-1", 5)] },
+        { id: "6-2", title: "6-2", subtitle: "", defaultOpen: false, slots: [makeSlot("6-2_a", 7), makeSlot("6-2_b", 9)] },
+        { id: "6-3", title: "6-3", subtitle: "", defaultOpen: false, slots: [makeSlot("6-3_a", 9), makeSlot("6-3_b", 9)] },
+        { id: "6-4", title: "6-4", subtitle: "", defaultOpen: false, slots: [makeSlot("6-4_a", 9), makeSlot("6-4_b", 9)] },
+        { id: "6-5", title: "6-5", subtitle: "", defaultOpen: false, slots: [makeSlot("6-5_a", 4), makeSlot("6-5_b", 5)] }
+      ],
+      sec7: [
+        { id: "7-1", title: "7-1", subtitle: "", defaultOpen: true, slots: [makeSlot("7-1_a", 3), makeSlot("7-1_b", 5), makeSlot("7-1_c", 1), makeSlot("7-1_d", 5)] },
+        { id: "7-2-1", title: "7-2-1", subtitle: "", defaultOpen: false, slots: [makeSlot("7-2-1_a", 3), makeSlot("7-2-1_b", 1)] },
+        { id: "7-2-2", title: "7-2-2", subtitle: "", defaultOpen: false, slots: [makeSlot("7-2-2_a", 2), makeSlot("7-2-2_b", 2)] },
+        { id: "7-2-3", title: "7-2-3", subtitle: "", defaultOpen: false, slots: [makeSlot("7-2-3_a", 4), makeSlot("7-2-3_b", 1), makeSlot("7-2-3_c", 1), makeSlot("7-2-3_d", 2)] },
+        { id: "7-3", title: "7-3", subtitle: "", defaultOpen: false, slots: [makeSlot("7-3_a", 2), makeSlot("7-3_b", 2)] },
+        { id: "7-4", title: "7-4", subtitle: "", defaultOpen: false, slots: [makeSlot("7-4_a", 1), makeSlot("7-4_b", 3)] },
+        { id: "7-5", title: "7-5", subtitle: "", defaultOpen: false, slots: [makeSlot("7-5", 1)] },
+        { id: "7-6", title: "7-6", subtitle: "", defaultOpen: false, slots: [makeSlot("7-6_a", 2), makeSlot("7-6_b", 2), makeSlot("7-6_c", 4)] },
+        { id: "7-7", title: "7-7", subtitle: "", defaultOpen: false, slots: [makeSlot("7-7", 3)] }
+      ]
+    };
+
+    const renderedSections = new Set();
+    const slotState = new Map();
+
+    function buildSection(secId) {
+      if (renderedSections.has(secId)) return;
+      renderedSections.add(secId);
+
+      const items = MEDIA_CONFIG[secId] || [];
+      const jumpBar = document.querySelector(`.jump-bar[data-jump="${secId}"]`);
+      const container = document.querySelector(`.dynamic-items[data-sec="${secId}"]`);
+
+      if (jumpBar && items.length > 1) {
+        jumpBar.innerHTML = items.map((it) => `<a class="jump-chip" href="#item-${it.id}">${it.title}</a>`).join("");
+      }
+
+      items.forEach((item) => {
+        const details = document.createElement("details");
+        details.className = "item-details";
+        details.id = `item-${item.id}`;
+        details.open = Boolean(item.defaultOpen);
+
+        const summary = document.createElement("summary");
+        summary.innerHTML = `<span>${item.title}</span><span class="item-meta">${item.subtitle || ""}</span>`;
+
+        const body = document.createElement("div");
+        body.className = "item-body";
+
+        const renderBody = () => {
+          if (body.dataset.built) return;
+          body.dataset.built = "1";
+          const grid = document.createElement("div");
+          grid.className = "media-grid";
+
+          item.slots.forEach((slotDef, sIdx) => {
+            const slotItems = Array.isArray(slotDef) ? slotDef : slotDef.items;
+            const slotDesc = Array.isArray(slotDef) ? "" : (slotDef.desc || "");
+            const frameLabel = `枠 ${sIdx + 1}`;
+            const key = `${item.id}_${sIdx}`;
+            slotState.set(key, { index: 0, items: slotItems, desc: slotDesc, frameLabel });
+
+            const card = document.createElement("div");
+            card.className = "media-card";
+
+            const box = document.createElement("div");
+            box.className = "media-box";
+            box.dataset.slotKey = key;
+
+            const cap = document.createElement("div");
+            cap.className = "caption";
+            cap.innerHTML = `<strong>${frameLabel}</strong><span>${slotDesc}</span>`;
+
+            card.append(box, cap);
+            grid.appendChild(card);
+            paintSlot(box, key);
+          });
+
+          body.appendChild(grid);
+        };
+
+        details.addEventListener("toggle", () => {
+          if (details.open) renderBody();
+        });
+
+        details.append(summary, body);
+        container.appendChild(details);
+        if (details.open) renderBody();
+      });
+    }
+
+    function paintSlot(box, key) {
+      const state = slotState.get(key);
+      const current = state.items[state.index];
+      const isVideo = current.type === "video";
+      const hasMulti = !isVideo && state.items.length > 1;
+
+      box.innerHTML = "";
+      if (isVideo) {
+        const badge = document.createElement("span");
+        badge.className = "video-badge";
+        badge.textContent = "動画";
+        box.appendChild(badge);
+      }
+
+      if (hasMulti) {
+        const prev = document.createElement("button");
+        prev.type = "button";
+        prev.className = "carousel-btn prev";
+        prev.textContent = "◀";
+        prev.onclick = (e) => { e.stopPropagation(); moveSlot(key, -1, box); };
+
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "carousel-btn next";
+        next.textContent = "▶";
+        next.onclick = (e) => { e.stopPropagation(); moveSlot(key, 1, box); };
+
+        const counter = document.createElement("span");
+        counter.className = "slide-counter";
+        counter.textContent = `${state.index + 1} / ${state.items.length}`;
+        box.append(prev, next, counter);
+      }
+
+      if (isVideo) {
+        const vid = document.createElement("video");
+        vid.src = `${current.src}#t=0.1`;
+        vid.preload = "metadata";
+        vid.muted = true;
+        vid.playsInline = true;
+        box.appendChild(vid);
+      } else {
+        const img = document.createElement("img");
+        img.src = current.src;
+        img.alt = current.title;
+        img.loading = "lazy";
+        box.appendChild(img);
+      }
+
+      box.onclick = () => openLightbox(key);
+    }
+
+    function moveSlot(key, step, box) {
+      const state = slotState.get(key);
+      state.index = (state.index + step + state.items.length) % state.items.length;
+      paintSlot(box, key);
+    }
+
+    /* --- タブ切り替え --- */
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const sections = document.querySelectorAll("main section");
+
+    navTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.target;
+        navTabs.forEach((t) => t.classList.toggle("active", t === tab));
+        sections.forEach((sec) => sec.classList.toggle("active", sec.id === targetId));
+        buildSection(targetId);
+        if (targetId === "sec4") renderFtirChart();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    /* --- ライトボックス --- */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxContent = document.getElementById("lightboxContent");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lbPrevBtn = document.querySelector(".lb-nav.prev");
+    const lbNextBtn = document.querySelector(".lb-nav.next");
+    let activeLightboxKey = null;
+
+    function openLightbox(key) {
+      activeLightboxKey = key;
+      renderLightboxMedia();
+      lightbox.classList.add("open");
+    }
+
+    function renderLightboxMedia() {
+      const state = slotState.get(activeLightboxKey);
+      if (!state) return;
+      const cur = state.items[state.index];
+      const isVideo = cur.type === "video";
+      const showNav = !isVideo && state.items.length > 1;
+      lbPrevBtn.style.display = showNav ? "" : "none";
+      lbNextBtn.style.display = showNav ? "" : "none";
+
+      lightboxContent.innerHTML = "";
+      if (isVideo) {
+        const vid = document.createElement("video");
+        vid.src = cur.src;
+        vid.controls = true;
+        vid.autoplay = true;
+        lightboxContent.appendChild(vid);
+      } else {
+        const img = document.createElement("img");
+        img.src = cur.src;
+        img.alt = state.frameLabel;
+        lightboxContent.appendChild(img);
+      }
+      const countHtml = showNav ? `<span class="lb-count">${state.index + 1}/${state.items.length}</span>` : "";
+      const descHtml = state.desc ? `<div class="lb-desc">${state.desc}</div>` : "";
+      lightboxCaption.innerHTML = `<div class="lb-frame">${state.frameLabel}${countHtml}</div>${descHtml}`;
+    }
+
+    function downloadLightboxMedia(event) {
+      if (event) event.stopPropagation();
+      const state = slotState.get(activeLightboxKey);
+      if (!state) return;
+      const cur = state.items[state.index];
+      const link = document.createElement("a");
+      link.href = cur.src;
+      link.download = cur.src.split("/").pop();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    function stepLightbox(step, event) {
+      if (event) event.stopPropagation();
+      const state = slotState.get(activeLightboxKey);
+      if (!state) return;
+      const cur = state.items[state.index];
+      if (cur.type === "video" || state.items.length <= 1) return;
+      state.index = (state.index + step + state.items.length) % state.items.length;
+      const box = document.querySelector(`.media-box[data-slot-key="${activeLightboxKey}"]`);
+      if (box) paintSlot(box, activeLightboxKey);
+      renderLightboxMedia();
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target !== lightbox && !event.target.classList.contains("lightbox-close")) return;
+      lightbox.classList.remove("open");
+      lightboxContent.innerHTML = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    /* --- FT-IR グラフ --- */
+    const FTIR_CONDITIONS = [
+      { id: "none", label: "なし", color: "transparent" },
+      { id: "cond_01", label: "カゼイン 未処理", color: "#1e4d6b" },
+      { id: "cond_02", label: "牛乳 未処理", color: "#d97706" },
+      { id: "cond_03", label: "低脂肪 未処理", color: "#15803d" },
+      { id: "cond_04", label: "高タンパク 未処理", color: "#7e22ce" },
+      { id: "cond_05", label: "カゼイン 触媒あり 2h", color: "#dc2626" },
+      { id: "cond_06", label: "カゼイン 触媒あり 4h", color: "#0284c7" },
+      { id: "cond_07", label: "牛乳 触媒あり 4h", color: "#ca8a04" },
+      { id: "cond_08", label: "低脂肪 触媒あり 4h", color: "#0d9488" },
+      { id: "cond_09", label: "高タンパク 触媒あり 4h", color: "#4f46e5" },
+      { id: "cond_10", label: "カゼイン 触媒あり 一瞬", color: "#db2777" },
+      { id: "cond_11", label: "カゼイン 触媒なし 4.5h", color: "#65a30d" },
+      { id: "cond_12", label: "牛乳 触媒なし 4.5h", color: "#ea580c" },
+      { id: "cond_13", label: "低脂肪 触媒なし 4.5h", color: "#0891b2" },
+      { id: "cond_14", label: "高タンパク 触媒なし 4.5h", color: "#9333ea" },
+      { id: "cond_15", label: "カゼイン 触媒なし 一瞬", color: "#475569" }
+    ];
+
+    const FIXED_OFFSET = 67;
+    const ftirCache = {};
+    let waveRangeMode = "full";
+    let showPeak1750 = false;
+    let ftirChartInstance = null;
+
+    const peak1750Plugin = {
+      id: "peak1750Plugin",
+      afterDatasetsDraw(chart) {
+        if (!showPeak1750) return;
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        const xPos = scales.x.getPixelForValue(1750);
+        if (xPos < chartArea.left || xPos > chartArea.right) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(xPos, chartArea.top);
+        ctx.lineTo(xPos, chartArea.bottom);
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = "#dc2626";
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    function initFtirSelectors() {
+      const defaults = ["cond_01", "cond_02", "cond_03", "cond_04"];
+      for (let i = 0; i < 4; i++) {
+        const sel = document.getElementById(`ftirSlot${i}`);
+        sel.innerHTML = "";
+        FTIR_CONDITIONS.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.label;
+          sel.appendChild(opt);
+        });
+        sel.value = defaults[i] || "none";
+      }
+    }
+
+    function setWaveRange(mode) {
+      waveRangeMode = mode;
+      document.getElementById("btnRangeFull").classList.toggle("active", mode === "full");
+      document.getElementById("btnRangeZoom").classList.toggle("active", mode === "zoom");
+      renderFtirChart();
+    }
+
+    function togglePeak1750() {
+      showPeak1750 = !showPeak1750;
+      document.getElementById("btnPeak1750").classList.toggle("active", showPeak1750);
+      renderFtirChart();
+    }
+
+    async function loadFtirCondition(id) {
+      if (id === "none") return [];
+      if (ftirCache[id]) return ftirCache[id];
+      try {
+        const res = await fetch(`data/ftir/${id}.json`);
+        if (!res.ok) return [];
+        const rows = await res.json();
+        const points = rows.map(([x, y]) => ({ x: Number(x), y: Number(y) })).sort((a, b) => b.x - a.x);
+        ftirCache[id] = points;
+        return points;
+      } catch {
+        return [];
+      }
+    }
+
+    async function renderFtirChart() {
+      const [minX, maxX] = waveRangeMode === "zoom" ? [1400, 1800] : [800, 2000];
+      const selectedIds = [0, 1, 2, 3].map((i) => document.getElementById(`ftirSlot${i}`).value);
+
+      const seen = new Set();
+      for (let i = 0; i < selectedIds.length; i++) {
+        const id = selectedIds[i];
+        if (id === "none") continue;
+        if (seen.has(id)) {
+          selectedIds[i] = "none";
+          document.getElementById(`ftirSlot${i}`).value = "none";
+        } else {
+          seen.add(id);
+        }
+      }
+
+      const loaded = await Promise.all(
+        [3, 2, 1, 0].map(async (slotIndex) => {
+          const id = selectedIds[slotIndex];
+          if (id === "none") return null;
+          const meta = FTIR_CONDITIONS.find((c) => c.id === id);
+          const pts = await loadFtirCondition(id);
+          return { slotIndex, id, meta, filtered: pts.filter((p) => p.x >= minX && p.x <= maxX) };
+        })
+      );
+
+      const active = loaded.filter(Boolean);
+      const datasets = active.map((item, idx) => ({
+        label: `グラフ${item.slotIndex + 1}: ${item.meta.label}`,
+        data: item.filtered.map((p) => ({ x: p.x, y: p.y + idx * FIXED_OFFSET })),
+        borderColor: item.meta.color,
+        backgroundColor: item.meta.color,
+        borderWidth: 1.5,
+        pointRadius: 0,
+        tension: 0
+      }));
+
+      const count = Math.max(active.length, 1);
+      const padY = 15;
+      let minY = Infinity, maxY = -Infinity;
+      for (const ds of datasets) {
+        for (const pt of ds.data) {
+          if (pt.y < minY) minY = pt.y;
+          if (pt.y > maxY) maxY = pt.y;
+        }
+      }
+      const yMin = Number.isFinite(minY) ? minY - padY : -padY;
+      const yMax = Number.isFinite(maxY) ? maxY + padY : count * FIXED_OFFSET + padY;
+
+      const tickValues = waveRangeMode === "zoom"
+        ? (showPeak1750 ? [1800, 1750, 1700, 1600, 1500, 1400] : [1800, 1700, 1600, 1500, 1400])
+        : (showPeak1750 ? [2000, 1800, 1750, 1600, 1400, 1200, 1000, 800] : [2000, 1800, 1600, 1400, 1200, 1000, 800]);
+
+      const canvas = document.getElementById("excelLikeChart");
+      canvas.parentElement.style.height = `${290 + (count - 1) * 135}px`;
+
+      if (ftirChartInstance) ftirChartInstance.destroy();
+      ftirChartInstance = new Chart(canvas.getContext("2d"), {
+        type: "line",
+        data: { datasets },
+        plugins: [peak1750Plugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          parsing: false,
+          animation: false,
+          interaction: { mode: "nearest", intersect: false },
+          plugins: { legend: { position: "top", labels: { boxWidth: 18, boxHeight: 2 } } },
+          scales: {
+            x: {
+              type: "linear",
+              reverse: true,
+              min: minX,
+              max: maxX,
+              title: { display: true, text: "波数 (cm⁻¹)" },
+              afterBuildTicks(axis) { axis.ticks = tickValues.map((v) => ({ value: v })); },
+              ticks: {
+                display: true,
+                autoSkip: false,
+                color(ctx) { return showPeak1750 && Number(ctx.tick?.value) === 1750 ? "#dc2626" : "#2c3e50"; },
+                font(ctx) { return showPeak1750 && Number(ctx.tick?.value) === 1750 ? { weight: "bold", size: 12 } : { size: 11 }; }
+              }
+            },
+            y: { min: yMin, max: yMax, ticks: { display: false }, title: { display: false } }
+          }
+        }
+      });
+    }
+
+    buildSection("sec1");
+    initFtirSelectors();
+    renderFtirChart();
+  </script>
+</body>
+</html>
