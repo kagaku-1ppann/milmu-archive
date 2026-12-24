@@ -373,7 +373,7 @@
   <header>
     <div class="affiliation">伊那北高校 化学１班</div>
     <h1>ミルムの作製を目指す</h1>
-    <p>私たちが行ってきた実験の記録です。</p>
+    <p>私たちが行ってきた実験記録です（全379点／動画6点）。</p>
   </header>
 
   <nav aria-label="セクション切り替え">
@@ -391,21 +391,21 @@
   <main>
     <section id="sec1" class="active">
       <h2>1. フィルム作製</h2>
-      <p class="section-desc">牛乳、スキムミルク、低脂肪乳からのフィルムの作製の記録です。</p>
+      <p class="section-desc">等電点沈殿によるカゼイン分離・フィルム作製および糖除去確認の記録です。</p>
       <div class="jump-bar" data-jump="sec1"></div>
       <div class="dynamic-items" data-sec="sec1"></div>
     </section>
 
     <section id="sec2">
       <h2>2. チーズフィルム</h2>
-      <p class="section-desc">等電点沈殿により取り出したチーズ(タンパク質)からのフィルム作製の記録です。</p>
+      <p class="section-desc">チーズ作製・観察および関連検証の記録です。</p>
       <div class="jump-bar" data-jump="sec2"></div>
       <div class="dynamic-items" data-sec="sec2"></div>
     </section>
 
     <section id="sec3">
       <h2>3. アセチル化</h2>
-      <p class="section-desc">ミルムにアセチル化を行った際の記録です。</p>
+      <p class="section-desc">無水酢酸・触媒条件および浸漬時間ごとの記録です。</p>
       <div class="jump-bar" data-jump="sec3"></div>
       <div class="dynamic-items" data-sec="sec3"></div>
     </section>
@@ -439,7 +439,7 @@
 
     <section id="sec5">
       <h2>5. 耐水性</h2>
-      <p class="section-desc">浸水時における膨潤・軟化の記録です。</p>
+      <p class="section-desc">水中浸漬における膨潤・軟化・形状保持の記録です。</p>
       <div class="jump-bar" data-jump="sec5"></div>
       <div class="dynamic-items" data-sec="sec5"></div>
     </section>
@@ -453,7 +453,7 @@
 
     <section id="sec7">
       <h2>7. その他</h2>
-      <p class="section-desc">報告集に載せきれなかった実験です。</p>
+      <p class="section-desc">予備実験・細かい検証・補足記録です。</p>
       <div class="jump-bar" data-jump="sec7"></div>
       <div class="dynamic-items" data-sec="sec7"></div>
     </section>
@@ -465,7 +465,7 @@
       質問・不具合報告は
       <a href="mailto:inakita.2026.milumu@gmail.com?subject=%E3%80%90%E3%83%9F%E3%83%AB%E3%83%A0%E7%A0%94%E7%A9%B6%E3%82%B5%E3%82%A4%E3%83%88%E3%80%91%E8%B3%AA%E5%95%8F%E3%83%BB%E4%B8%8D%E5%85%B7%E5%90%88%E5%A0%B1%E5%91%8A"
          style="color: var(--primary); font-weight: 700; text-decoration: underline;">
-        こちらのメール
+        こちらのメール（Gmail等）
       </a>
       までご連絡ください。
     </p>
@@ -475,7 +475,7 @@
       </summary>
       <div style="margin-top: 0.6rem; line-height: 1.7;">
         <p><strong>・利用範囲と第三者共有について</strong><br>
-        本サイトは、関係者および今後の探究に取り組む伊那北高校・伊那新校生徒の学習・研究参考を目的とした限定共有資料です。研究・考察の参考として活用していただいて構いません。一方で、URLのSNS投稿や不特定多数への再共有はご遠慮ください。万が一第三者に渡った場合でも、無断転載・商用利用・改変しての公開は禁止します。</p>
+        本サイトは、関係者および今後の探究・研究に取り組む本校生徒の学習・研究参考を目的とした限定共有資料です。研究・考察の参考として活用していただいて構いません。一方で、URLのSNS投稿や不特定多数への再共有はご遠慮ください。万が一第三者に渡った場合でも、無断転載・商用利用・改変しての公開は禁止します。</p>
         <p style="margin-top: 0.45rem;"><strong>・著作権・引用</strong><br>
         文章・写真・動画・FT-IRデータ等の著作権は制作者（伊那北高校 化学１班）に帰属します。校内資料やレポートで参照する場合は出典を明記してください。</p>
         <p style="margin-top: 0.45rem;"><strong>・プライバシー</strong><br>
@@ -485,7 +485,7 @@
       </div>
     </details>
     <p style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--muted);">
-      2026年度制作 ／ 最終更新：2026年12月24日
+      2026年度制作 ／ 最終更新：2026年12月20日
     </p>
   </footer>
 
@@ -916,66 +916,103 @@
         const points = rows.map(([x, y]) => ({ x: Number(x), y: Number(y) })).sort((a, b) => b.x - a.x);
         ftirCache[id] = points;
         return points;
-      } catch (e) {
+      } catch {
         return [];
       }
     }
 
     async function renderFtirChart() {
-      const canvas = document.getElementById("excelLikeChart");
-      if (!canvas || typeof Chart === "undefined") return;
+      const [minX, maxX] = waveRangeMode === "zoom" ? [1400, 1800] : [800, 2000];
+      const selectedIds = [0, 1, 2, 3].map((i) => document.getElementById(`ftirSlot${i}`).value);
 
-      const selectedIds = [0, 1, 2, 3].map((i) => document.getElementById(`ftirSlot${i}`)?.value || "none");
-      const datasets = [];
-
+      const seen = new Set();
       for (let i = 0; i < selectedIds.length; i++) {
         const id = selectedIds[i];
         if (id === "none") continue;
-        const cond = FTIR_CONDITIONS.find((c) => c.id === id);
-        const pts = await loadFtirCondition(id);
-        if (!pts.length) continue;
-        const shifted = pts.map((p) => ({ x: p.x, y: p.y + (3 - i) * FIXED_OFFSET }));
-        datasets.push({
-          label: `グラフ${i + 1}: ${cond ? cond.label : id}`,
-          data: shifted,
-          borderColor: cond ? cond.color : "#1e4d6b",
-          backgroundColor: "transparent",
-          borderWidth: 1.8,
-          pointRadius: 0,
-          tension: 0.1
-        });
+        if (seen.has(id)) {
+          selectedIds[i] = "none";
+          document.getElementById(`ftirSlot${i}`).value = "none";
+        } else {
+          seen.add(id);
+        }
       }
 
-      const range = waveRangeMode === "zoom" ? { min: 1800, max: 1400 } : { min: 2000, max: 800 };
-      if (ftirChartInstance) ftirChartInstance.destroy();
+      const loaded = await Promise.all(
+        [3, 2, 1, 0].map(async (slotIndex) => {
+          const id = selectedIds[slotIndex];
+          if (id === "none") return null;
+          const meta = FTIR_CONDITIONS.find((c) => c.id === id);
+          const pts = await loadFtirCondition(id);
+          return { slotIndex, id, meta, filtered: pts.filter((p) => p.x >= minX && p.x <= maxX) };
+        })
+      );
 
+      const active = loaded.filter(Boolean);
+      const datasets = active.map((item, idx) => ({
+        label: `グラフ${item.slotIndex + 1}: ${item.meta.label}`,
+        data: item.filtered.map((p) => ({ x: p.x, y: p.y + idx * FIXED_OFFSET })),
+        borderColor: item.meta.color,
+        backgroundColor: item.meta.color,
+        borderWidth: 1.5,
+        pointRadius: 0,
+        tension: 0
+      }));
+
+      const count = Math.max(active.length, 1);
+      const padY = 15;
+      let minY = Infinity, maxY = -Infinity;
+      for (const ds of datasets) {
+        for (const pt of ds.data) {
+          if (pt.y < minY) minY = pt.y;
+          if (pt.y > maxY) maxY = pt.y;
+        }
+      }
+      const yMin = Number.isFinite(minY) ? minY - padY : -padY;
+      const yMax = Number.isFinite(maxY) ? maxY + padY : count * FIXED_OFFSET + padY;
+
+      const tickValues = waveRangeMode === "zoom"
+        ? (showPeak1750 ? [1800, 1750, 1700, 1600, 1500, 1400] : [1800, 1700, 1600, 1500, 1400])
+        : (showPeak1750 ? [2000, 1800, 1750, 1600, 1400, 1200, 1000, 800] : [2000, 1800, 1600, 1400, 1200, 1000, 800]);
+
+      const canvas = document.getElementById("excelLikeChart");
+      canvas.parentElement.style.height = `${290 + (count - 1) * 135}px`;
+
+      if (ftirChartInstance) ftirChartInstance.destroy();
       ftirChartInstance = new Chart(canvas.getContext("2d"), {
         type: "line",
         data: { datasets },
+        plugins: [peak1750Plugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: false,
           parsing: false,
+          animation: false,
+          interaction: { mode: "nearest", intersect: false },
+          plugins: { legend: { position: "top", labels: { boxWidth: 18, boxHeight: 2 } } },
           scales: {
             x: {
               type: "linear",
               reverse: true,
-              min: range.max,
-              max: range.min,
-              title: { display: true, text: "波数 (cm⁻¹)" }
+              min: minX,
+              max: maxX,
+              title: { display: true, text: "波数 (cm⁻¹)" },
+              afterBuildTicks(axis) { axis.ticks = tickValues.map((v) => ({ value: v })); },
+              ticks: {
+                display: true,
+                autoSkip: false,
+                color(ctx) { return showPeak1750 && Number(ctx.tick?.value) === 1750 ? "#dc2626" : "#2c3e50"; },
+                font(ctx) { return showPeak1750 && Number(ctx.tick?.value) === 1750 ? { weight: "bold", size: 12 } : { size: 11 }; }
+              }
             },
-            y: {
-              title: { display: true, text: "吸光度（オフセット表示）" }
-            }
+            y: { min: yMin, max: yMax, ticks: { display: false }, title: { display: false } }
           }
-        },
-        plugins: [peak1750Plugin]
+        }
       });
     }
 
     buildSection("sec1");
     initFtirSelectors();
+    renderFtirChart();
   </script>
 </body>
 </html>
