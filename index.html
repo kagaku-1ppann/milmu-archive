@@ -94,17 +94,6 @@
 
     section.active { display: block; }
 
-    .section-tag {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 4px;
-      margin-bottom: 0.45rem;
-    }
-
     h2 {
       font-size: 1.3rem;
       color: var(--primary);
@@ -401,7 +390,6 @@
 
   <main>
     <section id="sec1" class="active">
-      <span class="section-tag">SECTION 01</span>
       <h2>1. フィルム作製</h2>
       <p class="section-desc">牛乳、スキムミルク、低脂肪乳からのフィルムの作製の記録です。</p>
       <div class="jump-bar" data-jump="sec1"></div>
@@ -409,7 +397,6 @@
     </section>
 
     <section id="sec2">
-      <span class="section-tag">SECTION 02</span>
       <h2>2. チーズフィルム</h2>
       <p class="section-desc">等電点沈殿により取り出したチーズ(タンパク質)からのフィルム作製の記録です。</p>
       <div class="jump-bar" data-jump="sec2"></div>
@@ -417,7 +404,6 @@
     </section>
 
     <section id="sec3">
-      <span class="section-tag">SECTION 03</span>
       <h2>3. アセチル化</h2>
       <p class="section-desc">ミルムにアセチル化を行った際の記録です。</p>
       <div class="jump-bar" data-jump="sec3"></div>
@@ -425,7 +411,6 @@
     </section>
 
     <section id="sec4">
-      <span class="section-tag">SECTION 04</span>
       <h2>4. アセチル化分析（FT-IR）</h2>
       <p class="section-desc">4つの枠から条件を選んでFT-IRスペクトルを比較できます。</p>
 
@@ -453,7 +438,6 @@
     </section>
 
     <section id="sec5">
-      <span class="section-tag">SECTION 05</span>
       <h2>5. 耐水性</h2>
       <p class="section-desc">浸水時における膨潤・軟化の記録です。</p>
       <div class="jump-bar" data-jump="sec5"></div>
@@ -461,7 +445,6 @@
     </section>
 
     <section id="sec6">
-      <span class="section-tag">SECTION 06</span>
       <h2>6. 生分解性</h2>
       <p class="section-desc">土壌中での経過日数に応じた変化の記録です。</p>
       <div class="jump-bar" data-jump="sec6"></div>
@@ -469,7 +452,6 @@
     </section>
 
     <section id="sec7">
-      <span class="section-tag">SECTION 07</span>
       <h2>7. その他</h2>
       <p class="section-desc">報告集に載せきれなかった実験です。</p>
       <div class="jump-bar" data-jump="sec7"></div>
@@ -520,22 +502,31 @@
 
   <script>
     /* --- 集計データ定義（合計379点・動画6点） --- */
-    function makeSlot(code, count, isVideo = false, desc = "") {
+    // 引数: (code, count, isVideo, desc, itemDescs, label)
+    // - label: 枠の名前（省略時は「枠 1」など）
+    // - itemDescs: 写真1枚ごとの短い説明文配列（未指定の枚数は desc を使用）
+    function makeSlot(code, count, isVideo = false, desc = "", itemDescs = [], label = "") {
       const ext = isVideo ? "mp4" : "jpg";
       const items = [];
       for (let i = 1; i <= count; i++) {
         items.push({
           type: isVideo ? "video" : "image",
           src: `${isVideo ? "videos" : "images"}/${code}_${i}.${ext}`,
-          title: `${code} (${i}/${count})`
+          title: `${code} (${i}/${count})`,
+          desc: itemDescs[i - 1] ?? ""
         });
       }
-      return { items, desc };
+      return { items, desc, label };
     }
 
     const MEDIA_CONFIG = {
       sec1: [
-        { id: "1-1-1", title: "1-1-1 牛乳フィルム(分離なし)", subtitle: "", defaultOpen: true, slots: [makeSlot("1-1-1", 1)] },
+        {
+          id: "1-1-1", title: "1-1-1", subtitle: "", defaultOpen: true,
+          slots: [
+            makeSlot("1-1-1", 1, false, "", ["乾燥後のフィルム外観（例）"], "フィルム正面")
+          ]
+        },
         {
           id: "1-1-2", title: "1-1-2", subtitle: "", defaultOpen: false,
           slots: [
@@ -543,7 +534,23 @@
             makeSlot("1-1-2_v1", 1, true), makeSlot("1-1-2_d", 1), makeSlot("1-1-2_v2", 1, true)
           ]
         },
-        { id: "1-2", title: "1-2", subtitle: "", defaultOpen: false, slots: [makeSlot("1-2_a", 5), makeSlot("1-2_b", 2), makeSlot("1-2_c", 1), makeSlot("1-2_d", 6)] },
+        {
+          id: "1-2", title: "1-2", subtitle: "", defaultOpen: false,
+          slots: [
+            makeSlot("1-2_a", 5), makeSlot("1-2_b", 2), makeSlot("1-2_c", 1),
+            {
+              ...makeSlot("1-2_d", 6, false, "", [
+                "1枚目：作製直後",
+                "2枚目：気泡の様子",
+                "3枚目：乾燥途中",
+                "4枚目：透過確認",
+                "5枚目：折曲げ試験",
+                "6枚目：保管状態"
+              ]),
+              label: "フィルム比較"
+            }
+          ]
+        },
         { id: "1-3", title: "1-3", subtitle: "", defaultOpen: false, slots: [makeSlot("1-3", 1)] }
       ],
       sec2: [
@@ -596,6 +603,11 @@
     const renderedSections = new Set();
     const slotState = new Map();
 
+    function getCurrentDesc(state, current) {
+      if (current && current.desc) return current.desc;
+      return state.desc || "";
+    }
+
     function buildSection(secId) {
       if (renderedSections.has(secId)) return;
       renderedSections.add(secId);
@@ -629,7 +641,8 @@
           item.slots.forEach((slotDef, sIdx) => {
             const slotItems = Array.isArray(slotDef) ? slotDef : slotDef.items;
             const slotDesc = Array.isArray(slotDef) ? "" : (slotDef.desc || "");
-            const frameLabel = `枠 ${sIdx + 1}`;
+            const customLabel = (!Array.isArray(slotDef) && slotDef.label) ? slotDef.label : "";
+            const frameLabel = customLabel || `枠 ${sIdx + 1}`;
             const key = `${item.id}_${sIdx}`;
             slotState.set(key, { index: 0, items: slotItems, desc: slotDesc, frameLabel });
 
@@ -642,7 +655,7 @@
 
             const cap = document.createElement("div");
             cap.className = "caption";
-            cap.innerHTML = `<strong>${frameLabel}</strong><span>${slotDesc}</span>`;
+            cap.innerHTML = `<strong>${frameLabel}</strong><span>${getCurrentDesc(slotState.get(key), slotItems[0])}</span>`;
 
             card.append(box, cap);
             grid.appendChild(card);
@@ -710,6 +723,12 @@
         box.appendChild(img);
       }
 
+      const cap = box.nextElementSibling;
+      if (cap) {
+        const span = cap.querySelector("span");
+        if (span) span.textContent = getCurrentDesc(state, current);
+      }
+
       box.onclick = () => openLightbox(key);
     }
 
@@ -771,7 +790,8 @@
         lightboxContent.appendChild(img);
       }
       const countHtml = showNav ? `<span class="lb-count">${state.index + 1}/${state.items.length}</span>` : "";
-      const descHtml = state.desc ? `<div class="lb-desc">${state.desc}</div>` : "";
+      const activeDesc = getCurrentDesc(state, cur);
+      const descHtml = activeDesc ? `<div class="lb-desc">${activeDesc}</div>` : "";
       lightboxCaption.innerHTML = `<div class="lb-frame">${state.frameLabel}${countHtml}</div>${descHtml}`;
     }
 
@@ -896,103 +916,66 @@
         const points = rows.map(([x, y]) => ({ x: Number(x), y: Number(y) })).sort((a, b) => b.x - a.x);
         ftirCache[id] = points;
         return points;
-      } catch {
+      } catch (e) {
         return [];
       }
     }
 
     async function renderFtirChart() {
-      const [minX, maxX] = waveRangeMode === "zoom" ? [1400, 1800] : [800, 2000];
-      const selectedIds = [0, 1, 2, 3].map((i) => document.getElementById(`ftirSlot${i}`).value);
+      const canvas = document.getElementById("excelLikeChart");
+      if (!canvas || typeof Chart === "undefined") return;
 
-      const seen = new Set();
+      const selectedIds = [0, 1, 2, 3].map((i) => document.getElementById(`ftirSlot${i}`)?.value || "none");
+      const datasets = [];
+
       for (let i = 0; i < selectedIds.length; i++) {
         const id = selectedIds[i];
         if (id === "none") continue;
-        if (seen.has(id)) {
-          selectedIds[i] = "none";
-          document.getElementById(`ftirSlot${i}`).value = "none";
-        } else {
-          seen.add(id);
-        }
+        const cond = FTIR_CONDITIONS.find((c) => c.id === id);
+        const pts = await loadFtirCondition(id);
+        if (!pts.length) continue;
+        const shifted = pts.map((p) => ({ x: p.x, y: p.y + (3 - i) * FIXED_OFFSET }));
+        datasets.push({
+          label: `グラフ${i + 1}: ${cond ? cond.label : id}`,
+          data: shifted,
+          borderColor: cond ? cond.color : "#1e4d6b",
+          backgroundColor: "transparent",
+          borderWidth: 1.8,
+          pointRadius: 0,
+          tension: 0.1
+        });
       }
 
-      const loaded = await Promise.all(
-        [3, 2, 1, 0].map(async (slotIndex) => {
-          const id = selectedIds[slotIndex];
-          if (id === "none") return null;
-          const meta = FTIR_CONDITIONS.find((c) => c.id === id);
-          const pts = await loadFtirCondition(id);
-          return { slotIndex, id, meta, filtered: pts.filter((p) => p.x >= minX && p.x <= maxX) };
-        })
-      );
-
-      const active = loaded.filter(Boolean);
-      const datasets = active.map((item, idx) => ({
-        label: `グラフ${item.slotIndex + 1}: ${item.meta.label}`,
-        data: item.filtered.map((p) => ({ x: p.x, y: p.y + idx * FIXED_OFFSET })),
-        borderColor: item.meta.color,
-        backgroundColor: item.meta.color,
-        borderWidth: 1.5,
-        pointRadius: 0,
-        tension: 0
-      }));
-
-      const count = Math.max(active.length, 1);
-      const padY = 15;
-      let minY = Infinity, maxY = -Infinity;
-      for (const ds of datasets) {
-        for (const pt of ds.data) {
-          if (pt.y < minY) minY = pt.y;
-          if (pt.y > maxY) maxY = pt.y;
-        }
-      }
-      const yMin = Number.isFinite(minY) ? minY - padY : -padY;
-      const yMax = Number.isFinite(maxY) ? maxY + padY : count * FIXED_OFFSET + padY;
-
-      const tickValues = waveRangeMode === "zoom"
-        ? (showPeak1750 ? [1800, 1750, 1700, 1600, 1500, 1400] : [1800, 1700, 1600, 1500, 1400])
-        : (showPeak1750 ? [2000, 1800, 1750, 1600, 1400, 1200, 1000, 800] : [2000, 1800, 1600, 1400, 1200, 1000, 800]);
-
-      const canvas = document.getElementById("excelLikeChart");
-      canvas.parentElement.style.height = `${290 + (count - 1) * 135}px`;
-
+      const range = waveRangeMode === "zoom" ? { min: 1800, max: 1400 } : { min: 2000, max: 800 };
       if (ftirChartInstance) ftirChartInstance.destroy();
+
       ftirChartInstance = new Chart(canvas.getContext("2d"), {
         type: "line",
         data: { datasets },
-        plugins: [peak1750Plugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          parsing: false,
           animation: false,
-          interaction: { mode: "nearest", intersect: false },
-          plugins: { legend: { position: "top", labels: { boxWidth: 18, boxHeight: 2 } } },
+          parsing: false,
           scales: {
             x: {
               type: "linear",
               reverse: true,
-              min: minX,
-              max: maxX,
-              title: { display: true, text: "波数 (cm⁻¹)" },
-              afterBuildTicks(axis) { axis.ticks = tickValues.map((v) => ({ value: v })); },
-              ticks: {
-                display: true,
-                autoSkip: false,
-                color(ctx) { return showPeak1750 && Number(ctx.tick?.value) === 1750 ? "#dc2626" : "#2c3e50"; },
-                font(ctx) { return showPeak1750 && Number(ctx.tick?.value) === 1750 ? { weight: "bold", size: 12 } : { size: 11 }; }
-              }
+              min: range.max,
+              max: range.min,
+              title: { display: true, text: "波数 (cm⁻¹)" }
             },
-            y: { min: yMin, max: yMax, ticks: { display: false }, title: { display: false } }
+            y: {
+              title: { display: true, text: "吸光度（オフセット表示）" }
+            }
           }
-        }
+        },
+        plugins: [peak1750Plugin]
       });
     }
 
     buildSection("sec1");
     initFtirSelectors();
-    renderFtirChart();
   </script>
 </body>
 </html>
