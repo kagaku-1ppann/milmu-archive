@@ -485,7 +485,7 @@
       </div>
     </details>
     <p style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--muted);">
-      2026年度制作 ／ 最終更新：2026年12月24日
+      2026年度制作 ／ 最終更新：2026年12月25日
     </p>
   </footer>
 
@@ -528,10 +528,12 @@
           ]
         },
         {
-          id: "1-1-2", title: "1-1-2", subtitle: "", defaultOpen: false,
+          id: "1-1-2", title: "牛乳フィルム(NaOHで分離)", subtitle: "", defaultOpen: false,
           slots: [
-            makeSlot("1-1-2_a", 2), makeSlot("1-1-2_b", 2),
-            makeSlot("1-1-2_v1", 1, true), makeSlot("1-1-2_d", 1), makeSlot("1-1-2_v2", 1, true)
+            makeSlot("1-1-2_a", 2, false, "", ["牛乳とNaOHを１：１で混合して分離させ、そのろ液から作製したフィルム(乾燥後)","牛乳とNaOHを１：４で混合して分離させ、そのろ液から作製したフィルム(乾燥後)"], "牛乳フィルム(ろ液)"), 
+            makeSlot("1-1-2_b", 2, false, "", ["牛乳とNaOHを１：１で混合して分離させ、その残渣から作製したフィルム(乾燥後)","牛乳とNaOHを１：４で混合して分離させ、その残渣から作製したフィルム(乾燥後)"], "牛乳フィルム(残渣)"),
+            makeSlot("1-1-2_v1", 1, true, "", ["牛乳とNaOHを１：１で混合して分離させ、その残渣から作製したフィルム(乾燥後)を触ってみた様子"], "牛乳フィルム(残渣)"),
+            makeSlot("1-1-2_d", 1, false, "", [], ""), makeSlot("1-1-2_v2", 1, true)
           ]
         },
         {
