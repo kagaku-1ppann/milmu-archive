@@ -548,38 +548,50 @@
         },
         {
           id: "1-3", title: "低脂肪乳フィルム(NaOHで分離)", subtitle: "", defaultOpen: false,
-          slots: [makeSlot("1-3", 1, false, "左：低脂肪乳 5mL,NaOH 20mL　右：低脂肪乳 20mL,NaOH 20mL", [""], "数日の放置後")]
+          slots: [
+            makeSlot("1-3", 1, false, "左：低脂肪乳 5mL,NaOH 20mL　右：低脂肪乳 20mL,NaOH 20mL", [""], "数日の放置後")
+          ]
         }
       ],
       sec2: [
         {
           id: "2-1", title: "チーズフィルム(スキムミルク１)", subtitle: "チーズ乾燥後", defaultOpen: true,
           slots: [
-            makeSlot("2-1_a", 4, false, "", ["等電点沈殿によるカゼインの分離", "チーズ(ろ過後)", "チーズ(乾燥前)", "チーズ(乾燥後)の質量)"], "カゼインの分離"),
+            makeSlot("2-1_a", 4, false, "", ["等電点沈殿によるカゼインの分離", "チーズ(ろ過後)", "チーズ(乾燥前)", "チーズ(乾燥後)の質量　※スキムミルク24g,水200mLから分離"], "カゼインの分離"),
             makeSlot("2-1_b", 5, false, "", ["チーズ(乾燥後) 5g", "チーズ(乾燥後) 10g", "チーズ5gから作製したフィルムの溶け残り", "チーズ10gから作製したフィルムの溶け残り", "グリセリン添加"], "フィルム作製"), 
             makeSlot("2-1_c", 4, false, "", [""], "数日の放置後")
           ] 
         },
         { 
-          id: "2-2-1", title: "チーズフィルム(スキムミルク２)", subtitle: "乾燥前チーズ", defaultOpen: false,
+          id: "2-2-1", title: "チーズフィルム(スキムミルク２)", subtitle: "チーズ乾燥前", defaultOpen: false,
           slots: [
           　makeSlot("2-2-1_a", 8, false, "", ["等電点沈殿によるカゼインの分離", "等電点沈殿によるカゼインの分離", "チーズ(ろ過中)", "チーズ(ろ過中)", "チーズ(ろ過中)", "チーズ(ろ過中)", "チーズ(蒸留水で洗浄)", "チーズ(蒸留水で洗浄)"], "カゼインの分離"),
             makeSlot("2-2-1_b", 1, false, "", ["余ったチーズから作製"], "フィルム(乾燥前)"),
-            makeSlot("2-2-1_c", 3, false, "", ["チーズ10g使用,3.31g溶け残り", "余ったチーズから作製したフィルム", "１枚目の溶け残り(3.31g)から作製したフィルム"], "フィルム(乾燥後)")] 
+            makeSlot("2-2-1_c", 3, false, "", ["チーズ10g使用,3.31g溶け残り", "余ったチーズから作製したフィルム", "１枚目の溶け残り(3.31g)から作製したフィルム"], "フィルム(乾燥後)")
+          ] 
         },
         {
-          id: "2-2-2", title: "ろ液の加熱", subtitle: "乾燥前チーズ", defaultOpen: false,
+          id: "2-2-2", title: "ろ液の加熱", subtitle: "チーズ乾燥前", defaultOpen: false,
           slots: [
-            makeSlot("2-2-2", 7, false, "褐色に変色した", [""], "チーズ分離後のろ液(加熱後)")] 
+            makeSlot("2-2-2", 7, false, "褐色に変色した", [""], "チーズ分離後のろ液(加熱後)")
+          ] 
         },
         { 
           id: "2-3-1", title: "チーズフィルム(スキムミルク３)", subtitle: "チーズ乾燥後", defaultOpen: false,
           slots: [
-            makeSlot("2-3-1_a", 3, false, "", [], ""), 
-            makeSlot("2-3-1_b", 1), 
-            makeSlot("2-3-1_c", 4)] 
+            makeSlot("2-3-1_a", 3, false, "", ["チーズを薄く広げて乾かし、細かく砕いた", "チーズを薄く広げて乾かし、細かく砕いた", "砕いたチーズの一部"], "チーズ(乾燥後)"), 
+            makeSlot("2-3-1_b", 1, false, "", [], "フィルム(乾燥後)"), 
+            makeSlot("2-3-1_c", 4, false, "", [], "フィルム(乾燥後)を水に浸した様子")
+          ] 
         },
-        { id: "2-3-2", title: "2-3-2", subtitle: "", defaultOpen: false, slots: [makeSlot("2-3-2_a", 2), makeSlot("2-3-2_b", 1), makeSlot("2-3-2_c", 6)] },
+        { 
+          id: "2-3-2", title: "チーズフィルム(スキムミルク４)", subtitle: "チーズ乾燥前(以降すべて乾燥前のチーズを使用)", defaultOpen: false,
+          slots: [
+            makeSlot("2-3-2_a", 2, "", [], ""), 
+            makeSlot("2-3-2_b", 1), 
+            makeSlot("2-3-2_c", 6)
+          ] 
+        },
         { id: "2-4", title: "2-4", subtitle: "", defaultOpen: false, slots: [makeSlot("2-4_a", 2), makeSlot("2-4_b", 7)] },
         { id: "2-5", title: "2-5", subtitle: "", defaultOpen: false, slots: [makeSlot("2-5_a", 15), makeSlot("2-5_b", 3), makeSlot("2-5_c", 1)] },
         { id: "2-6", title: "2-6", subtitle: "", defaultOpen: false, slots: [makeSlot("2-6_a", 13), makeSlot("2-6_b", 4), makeSlot("2-6_c", 6)] },
