@@ -593,36 +593,99 @@
           ] 
         },
         { 
-          id: "2-4", title: "チーズフィルム(スキムミルク２)", subtitle: "", defaultOpen: false,
+          id: "2-4", title: "チーズフィルム(スキムミルク２)", subtitle: "エタノールで洗浄・溶け残りのろ過", defaultOpen: false,
           slots: [
-            makeSlot("2-4_a", 2),
-            makeSlot("2-4_b", 7)
+            makeSlot("2-4_a", 2, false, "", [""], "フィルム(乾燥前)"),
+            makeSlot("2-4_b", 7, false, "", [""], "")
           ] 
         },
-        { id: "2-5", title: "2-5", subtitle: "", defaultOpen: false, slots: [makeSlot("2-5_a", 15), makeSlot("2-5_b", 3), makeSlot("2-5_c", 1)] },
-        { id: "2-6", title: "2-6", subtitle: "", defaultOpen: false, slots: [makeSlot("2-6_a", 13), makeSlot("2-6_b", 4), makeSlot("2-6_c", 6)] },
-        { id: "2-7", title: "2-7", subtitle: "", defaultOpen: false, slots: [makeSlot("2-7_a", 5), makeSlot("2-7_b", 4), makeSlot("2-7_c", 11), makeSlot("2-7_d", 10)] }
+        { 
+          id: "2-5", title: "2-5", subtitle: "", defaultOpen: false, 
+          slots: [
+            makeSlot("2-5_a", 15, false, "", [""], ""), 
+            makeSlot("2-5_b", 3, false, "", [""], ""), 
+            makeSlot("2-5_c", 1, false, "", [""], "")
+          ] 
+        },
+        { 
+          id: "2-6", title: "2-6", subtitle: "", defaultOpen: false, 
+          slots: [
+            makeSlot("2-6_a", 13, false, "", [""], ""),
+            makeSlot("2-6_b", 4, false, "", [""], ""), 
+            makeSlot("2-6_c", 6, false, "", [""], "")
+          ] 
+        },
+        {
+          id: "2-7", title: "2-7", subtitle: "", defaultOpen: false,
+          slots: [
+            makeSlot("2-7_a", 5, false, "", [""], ""), 
+            makeSlot("2-7_b", 4, false, "", [""], ""),
+            makeSlot("2-7_c", 11, false, "", [""], ""),
+            makeSlot("2-7_d", 10, false, "", [""], "")
+          ] 
+        }
       ],
       sec3: [
-        { id: "3", title: "3（条件比較）", subtitle: "", defaultOpen: true, slots: [makeSlot("3_a", 8), makeSlot("3_b", 10), makeSlot("3_c", 10), makeSlot("3_d", 10)] }
+        {
+          id: "3", title: "3（条件比較）", subtitle: "", defaultOpen: true, 
+          slots: [
+            makeSlot("3_a", 8, false, "", [""], ""), 
+            makeSlot("3_b", 10, false, "", [""], ""),
+            makeSlot("3_c", 10, false, "", [""], ""),
+            makeSlot("3_d", 10, false, "", [""], "")
+          ] 
+        }
       ],
       sec4: [
-        { id: "4-note", title: "4. 補足記録（1枠・クリックで開く）", subtitle: "", defaultOpen: false, slots: [makeSlot("4_1", 1)] }
+        {
+          id: "4-note", title: "4. 補足記録（1枠・クリックで開く）", subtitle: "", defaultOpen: false,
+          slots: [
+            makeSlot("4_1", 1, false, "", [""], "")
+          ] 
+        }
       ],
       sec5: [
         {
           id: "5-1", title: "5-1", subtitle: "", defaultOpen: true,
           slots: [
-            makeSlot("5-1_a", 5), makeSlot("5-1_b", 8), makeSlot("5-1_c", 8), makeSlot("5-1_d", 17),
-            makeSlot("5-1_v1", 1, true), makeSlot("5-1_v2", 1, true), makeSlot("5-1_v3", 1, true), makeSlot("5-1_v4", 1, true)
+            makeSlot("5-1_a", 5, false, "", [""], ""), 
+            makeSlot("5-1_b", 8, false, "", [""], ""),
+            makeSlot("5-1_c", 8, false, "", [""], ""),
+            makeSlot("5-1_d", 17, false, "", [""], ""),
+            makeSlot("5-1_v1", 1, true, "", [""], ""),
+            makeSlot("5-1_v2", 1, true, "", [""], ""), 
+            makeSlot("5-1_v3", 1, true, "", [""], "",
+            makeSlot("5-1_v4", 1, true, "", [""], "")
           ]
         },
-        { id: "5-2", title: "5-2", subtitle: "", defaultOpen: false, slots: [makeSlot("5-2", 5)] }
+        { 
+          id: "5-2", title: "5-2", subtitle: "", defaultOpen: false,
+          slots: [
+            makeSlot("5-2", 5, false, "", [""], "")
+          ] 
+        }
       ],
       sec6: [
-        { id: "6-1", title: "6-1", subtitle: "", defaultOpen: true, slots: [makeSlot("6-1", 5)] },
-        { id: "6-2", title: "6-2", subtitle: "", defaultOpen: false, slots: [makeSlot("6-2_a", 7), makeSlot("6-2_b", 9)] },
-        { id: "6-3", title: "6-3", subtitle: "", defaultOpen: false, slots: [makeSlot("6-3_a", 9), makeSlot("6-3_b", 9)] },
+        { 
+          id: "6-1", title: "6-1", subtitle: "", defaultOpen: true,
+          slots: [
+            makeSlot("6-1", 5, false, "", [""], "")
+          ] 
+        },
+        {
+          id: "6-2", title: "6-2", subtitle: "", defaultOpen: false,
+          slots: [
+            makeSlot("6-2_a", 7, false, "", [""], ""),
+            makeSlot("6-2_b", 9, false, "", [""], "")
+          ] 
+        },
+        { 
+          id: "6-3", title: "6-3", subtitle: "", defaultOpen: false,
+          slots: [
+            makeSlot("6-3_a", 9, false, "", [""], ""), 
+            makeSlot("6-3_b", 9, false, "", [""], "")
+          ] 
+        },
         { id: "6-4", title: "6-4", subtitle: "", defaultOpen: false, slots: [makeSlot("6-4_a", 9), makeSlot("6-4_b", 9)] },
         { id: "6-5", title: "6-5", subtitle: "", defaultOpen: false, slots: [makeSlot("6-5_a", 4), makeSlot("6-5_b", 5)] }
       ],
