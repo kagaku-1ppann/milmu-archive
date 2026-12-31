@@ -616,7 +616,7 @@
           ] 
         },
         { 
-          id: "2-6", title: "チーズフィルム７", subtitle: "高タンパク質牛乳・低脂肪乳・牛乳", defaultOpen: false, 
+          id: "2-6", title: "チーズフィルム７", subtitle: "高タンパク質牛乳・低脂肪乳・牛乳 200mL", defaultOpen: false, 
           slots: [
             makeSlot("2-6_a", 13, false, "", ["高タンパク質牛乳 チーズの質量(ビーカー込み)", "低脂肪乳 チーズの質量(ビーカー込み)", "牛乳 チーズの質量(ビーカー込み)", "チーズ12gで作製", "高タンパク質牛乳 フィルム溶液(溶け残りろ過前)の質量", "低脂肪乳 フィルム溶液(溶け残りろ過前)の質量", "牛乳 フィルム溶液(溶け残りろ過前)の質量", "高タンパク質牛乳 フィルム溶液(溶け残りろ過後)の質量", "低脂肪乳 フィルム溶液(溶け残りろ過後)の質量", "牛乳 フィルム溶液(溶け残りろ過後)の質量", "高タンパク質牛乳 グリセリン添加", "牛乳 グリセリン添加", "フィルム溶液"], "フィルム作製"),
             makeSlot("2-6_b", 4, false, "", ["全体", "高タンパク質牛乳", "低脂肪乳", "牛乳"], "フィルム(乾燥中)"), 
@@ -624,12 +624,12 @@
           ] 
         },
         {
-          id: "2-7", title: "チーズフィルム８", subtitle: "カゼイン・高タンパク質牛乳・低脂肪乳・牛乳", defaultOpen: false,
+          id: "2-7", title: "チーズフィルム８", subtitle: "カゼイン・高タンパク質牛乳・低脂肪乳・牛乳 250mL", defaultOpen: false,
           slots: [
-            makeSlot("2-7_a", 5, false, "", [""], "フィルム作製"), 
-            makeSlot("2-7_b", 6, false, "", [""], "フィルム(乾燥前)"),
-            makeSlot("2-7_c", 12, false, "", [""], "フィルム(乾燥中)"),
-            makeSlot("2-7_d", 11, false, "", [""], "フィルム(乾燥後)")
+            makeSlot("2-7_a", 5, false, "", ["高タンパク質牛乳１ チーズの質量", "高タンパク質牛乳２ チーズの質量", "低脂肪乳１ チーズの質量", "低脂肪乳２ チーズの質量", "牛乳 チーズの質量"], "フィルム作製"), 
+            makeSlot("2-7_b", 6, false, "", ["カゼイン１", "カゼイン２", "低脂肪乳１", "低脂肪乳２", "牛乳２", "牛乳３"], "フィルム(乾燥前)"),
+            makeSlot("2-7_c", 12, false, "", ["全体", "カゼイン２", "高タンパク質牛乳１", "高タンパク質牛乳２", "低脂肪乳１", "低脂肪乳２", "牛乳１", "牛乳１", "牛乳２", "牛乳２", "牛乳３", "牛乳３"], "フィルム(乾燥中)"),
+            makeSlot("2-7_d", 11, false, "", ["カゼイン１", "高タンパク質牛乳１", "高タンパク質牛乳２", "低脂肪乳１", "低脂肪乳２", "牛乳２", "牛乳３", "牛乳１(失敗)", "牛乳(失敗)", "牛乳４(失敗)", "牛乳５(失敗)"], "フィルム(乾燥後)")
           ] 
         },
         { 
@@ -660,7 +660,7 @@
         {
           id: "4-note", title: "FT-IR", subtitle: "", defaultOpen: false,
           slots: [
-            makeSlot("4_1", 1, false, "", [""], "")
+            makeSlot("4_1", 1, false, "", [""], "FT-IR")
           ] 
         }
       ],
@@ -668,20 +668,20 @@
         {
           id: "5-1", title: "耐水性", subtitle: "", defaultOpen: true,
           slots: [
-            makeSlot("5-1_a", 5, false, "", [""], ""), 
-            makeSlot("5-1_b", 8, false, "", [""], ""),
-            makeSlot("5-1_c", 8, false, "", [""], ""),
-            makeSlot("5-1_d", 17, false, "", [""], ""),
-            makeSlot("5-1_v1", 1, true, "", [""], ""),
-            makeSlot("5-1_v2", 1, true, "", [""], ""), 
-            makeSlot("5-1_v3", 1, true, "", [""], ""),
-            makeSlot("5-1_v4", 1, true, "", [""], "")
+            makeSlot("5-1_a", 5, false, "", [""], "アセチル化 2時間 触媒あり"), 
+            makeSlot("5-1_b", 8, false, "", [""], "アセチル化 一瞬 触媒あり"),
+            makeSlot("5-1_c", 8, false, "", [""], "アセチル化 一瞬 触媒なし"),
+            makeSlot("5-1_d", 17, false, "", [""], "未処理"),
+            makeSlot("5-1_v1", 1, true, "", [""], "未処理 カゼイン"),
+            makeSlot("5-1_v2", 1, true, "", [""], "未処理 高タンパク質牛乳"), 
+            makeSlot("5-1_v3", 1, true, "", [""], "未処理 低脂肪乳"),
+            makeSlot("5-1_v4", 1, true, "", [""], "未処理 牛乳")
           ]
         },
         { 
           id: "5-2", title: "未処理(１分間)", subtitle: "", defaultOpen: false,
           slots: [
-            makeSlot("5-2", 5, false, "", [""], "")
+            makeSlot("5-2", 5, false, "", [""], "未処理(１分間)")
           ] 
         }
       ],
@@ -689,35 +689,35 @@
         { 
           id: "6-1", title: "１日目", subtitle: "", defaultOpen: true,
           slots: [
-            makeSlot("6-1", 5, false, "", [""], "")
+            makeSlot("6-1", 5, false, "", [""], "アセチル化")
           ] 
         },
         {
           id: "6-2", title: "２日目", subtitle: "", defaultOpen: false,
           slots: [
-            makeSlot("6-2_a", 7, false, "", [""], ""),
-            makeSlot("6-2_b", 9, false, "", [""], "")
+            makeSlot("6-2_a", 7, false, "", [""], "未処理"),
+            makeSlot("6-2_b", 9, false, "", [""], "アセチル化")
           ] 
         },
         { 
           id: "6-3", title: "３日目", subtitle: "", defaultOpen: false,
           slots: [
-            makeSlot("6-3_a", 9, false, "", [""], ""), 
-            makeSlot("6-3_b", 9, false, "", [""], "")
+            makeSlot("6-3_a", 9, false, "", [""], "未処理"), 
+            makeSlot("6-3_b", 9, false, "", [""], "アセチル化")
           ] 
         },
         { 
           id: "6-4", title: "４日目", subtitle: "", defaultOpen: false, 
           slots: [
-            makeSlot("6-4_a", 9, false, "", [""], ""), 
-            makeSlot("6-4_b", 9, false, "", [""], "")
+            makeSlot("6-4_a", 9, false, "", [""], "未処理"), 
+            makeSlot("6-4_b", 9, false, "", [""], "アセチル化")
           ] 
         },
         {
           id: "6-5", title: "10日目", subtitle: "", defaultOpen: false, 
           slots: [
-            makeSlot("6-5_a", 4, false, "", [""], ""),
-            makeSlot("6-5_b", 5, false, "", [""], "")
+            makeSlot("6-5_a", 4, false, "", [""], "未処理"),
+            makeSlot("6-5_b", 5, false, "", [""], "アセチル化")
           ] 
         },
          {
@@ -733,58 +733,58 @@
         { 
           id: "7-2-1", title: "牛乳の分離(NaOH)", subtitle: "", defaultOpen: true,
           slots: [
-            makeSlot("7-2-1_a", 3, false, "", [""], ""), 
-            makeSlot("7-2-1_b", 1, false, "", [""], "")
+            makeSlot("7-2-1_a", 3, false, "", [""], "分離後"), 
+            makeSlot("7-2-1_b", 1, false, "", [""], "ろ過")
           ] 
         },
         {
           id: "7-2-2", title: "牛乳の分離(有機溶媒)", subtitle: "", defaultOpen: false, 
           slots: [
-            makeSlot("7-2-2_a", 2, false, "", [""], ""), 
-            makeSlot("7-2-2_b", 2, false, "", [""], "")
+            makeSlot("7-2-2_a", 2, false, "", [""], "酢酸エチル"), 
+            makeSlot("7-2-2_b", 2, false, "", [""], "クロロホルム・メタノール")
           ] 
         },
         { 
-          id: "7-2-3", title: "牛乳の分離(遠心力)", subtitle: "", defaultOpen: false, 
+          id: "7-2-3", title: "牛乳の分離(遠心力)", subtitle: "牛乳 250mL", defaultOpen: false, 
           slots: [
-            makeSlot("7-2-3_a", 4, false, "", [""], ""),
-            makeSlot("7-2-3_b", 1, false, "", [""], ""), 
-            makeSlot("7-2-3_c", 1, false, "", [""], ""), 
-            makeSlot("7-2-3_d", 2, false, "", [""], "")
+            makeSlot("7-2-3_a", 4, false, "", [""], "振った直後"),
+            makeSlot("7-2-3_b", 1, false, "", [""], "チーズの質量"), 
+            makeSlot("7-2-3_c", 1, false, "", [""], "フィルム(乾燥前)"), 
+            makeSlot("7-2-3_d", 2, false, "", [""], "フィルム(乾燥後)")
           ] 
         },
         { 
           id: "7-3", title: "フィルム作製(NaOHなし)", subtitle: "スキムミルク", defaultOpen: false, 
           slots: [
-            makeSlot("7-3_a", 2, false, "", [""], ""),
-            makeSlot("7-3_b", 2, false, "", [""], "")
+            makeSlot("7-3_a", 2, false, "", [""], "フィルム作製"),
+            makeSlot("7-3_b", 2, false, "", [""], "フィルム(乾燥後)")
           ] 
         },
         {
           id: "7-4", title: "低脂肪乳の分離(NaOH)", subtitle: "", defaultOpen: false,
           slots: [
-            makeSlot("7-4_a", 1, false, "", [""], ""), 
-            makeSlot("7-4_b", 3, false, "", [""], "")
+            makeSlot("7-4_a", 1, false, "", [""], "ろ過前"), 
+            makeSlot("7-4_b", 3, false, "", [""], "ろ過後(失敗)")
           ] 
         },
         {
           id: "7-5", title: "フィルム作製(加熱なし)", subtitle: "低脂肪乳", defaultOpen: false,
           slots: [
-            makeSlot("7-5", 1, false, "", [""], "")
+            makeSlot("7-5", 1, false, "", [""], "フィルム(乾燥後)")
           ]
           },
         { 
           id: "7-6", title: "フィルム作製(セルロース入り)", subtitle: "スキムミルク＆カゼイン", defaultOpen: false, 
           slots: [
-            makeSlot("7-6_a", 2, false, "", [""], ""), 
-            makeSlot("7-6_b", 2, false, "", [""], ""), 
-            makeSlot("7-6_c", 4, false, "", [""], "")
+            makeSlot("7-6_a", 2, false, "", [""], "フィルム(乾燥前)"), 
+            makeSlot("7-6_b", 2, false, "", [""], "フィルム(乾燥中)"), 
+            makeSlot("7-6_c", 4, false, "", [""], "フィルム(乾燥後)")
           ] 
         },
         { 
           id: "7-7", title: "乳製品(200mL)から取り出せるチーズの質量", subtitle: "高タンパク質牛乳・低脂肪乳・牛乳", defaultOpen: false, 
           slots: [
-            makeSlot("7-7", 3, false, "", [""], "")
+            makeSlot("7-7", 3, false, "", [""], "チーズ(乾燥後)の質量")
           ] 
         },
         { 
