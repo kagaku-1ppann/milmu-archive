@@ -777,21 +777,21 @@
           id: "7-4", title: "低脂肪乳の分離(NaOH)", subtitle: "", defaultOpen: false,
           slots: [
             makeSlot("7-4_a", 1, false, "", ["左 低脂肪乳とNaOHを１：１で混合　右 低脂肪乳とNaOHを１：４で混合"], "ろ過前"), 
-            makeSlot("7-4_b", 3, false, "", ["", "", "",], "ろ過後(失敗)")
+            makeSlot("7-4_b", 3, false, "", ["左 低脂肪乳とNaOHを１：４で混合　右 低脂肪乳とNaOHを１：１で混合", "低脂肪乳とNaOHを１：４で混合", "低脂肪乳とNaOHを１：４で混合",], "ろ過後(失敗)")
           ] 
         },
         {
           id: "7-5", title: "フィルム作製(加熱なし)", subtitle: "低脂肪乳", defaultOpen: false,
           slots: [
-            makeSlot("7-5", 1, false, "", [""], "フィルム(乾燥後)")
+            makeSlot("7-5", 1, false, "フィルムにならず", [""], "フィルム(乾燥後)")
           ]
           },
         { 
-          id: "7-6", title: "フィルム作製(セルロース入り)", subtitle: "スキムミルク＆カゼイン", defaultOpen: false, 
+          id: "7-6", title: "フィルム作製(セルロース入り)", subtitle: "スキムミルク＆カゼイン,セルロース5g", defaultOpen: false, 
           slots: [
-            makeSlot("7-6_a", 2, false, "", [""], "フィルム(乾燥前)"), 
-            makeSlot("7-6_b", 2, false, "", [""], "フィルム(乾燥中)"), 
-            makeSlot("7-6_c", 4, false, "", [""], "フィルム(乾燥後)")
+            makeSlot("7-6_a", 2, false, "謎の赤い点", [""], "フィルム(乾燥前)"), 
+            makeSlot("7-6_b", 2, false, "", ["スキムミルク 10g", "スキムミルク 5g,カゼイン 5g"], "フィルム(乾燥中)"), 
+            makeSlot("7-6_c", 4, false, "", ["", "スキムミルク 5g,カゼイン 5g", "スキムミルク 5g,カゼイン 5g", "スキムミルク 10g"], "フィルム(乾燥後)")
           ] 
         },
         { 
